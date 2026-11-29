@@ -4,25 +4,11 @@
 \pagestyle{scrheadings}
 \clearmainofpairofpagestyles
 
-% KOMA convention: \markboth sets the chapter (left mark) and clears the section (right mark),
-% so the start of a chapter never shows the previous chapter's last section or the table of contents.
-% \markright sets the section only.
-\newcommand{\setchapterfooter}[1]{%
-  \def\mydummy{#1}
-  \renewcommand{\chaptermark}[1]{%
-    \markboth{\textbf{\thechapter}~|~\mydummy}{}}
-}
-
-\newcommand{\resetchapterfooter}{%
-  \renewcommand{\chaptermark}[1]{%
-    \markboth{\textbf{\thechapter}~|~##1}{}}
-}
-
-\renewcommand{\chaptermark}[1]{%
-  \markboth{\textbf{\thechapter}~|~#1}{}}
-
-\renewcommand{\sectionmark}[1]{%
-  \markright{\textbf{\thesection}~|~#1}}
+% Chapter and section in the footer, e.g., "3 | Related Work"; a chapter start clears the section.
+% For a shorter footer than the chapter title: \chapter[head=Short title]{Long title}
+\automark[section]{chapter}
+\renewcommand*{\chaptermarkformat}{\textbf{\thechapter}~|~}
+\renewcommand*{\sectionmarkformat}{\textbf{\thesection}~|~}
 
 \ofoot[\pagemark]{\pagemark}
 % Document version in the (otherwise empty) header (see gitver below); empty when compiled without --shell-escape.

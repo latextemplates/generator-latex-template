@@ -8,6 +8,10 @@ We use dots as date separators, because it is supported in `package.json` (and d
 
 ## [Unreleased]
 
+### Changed
+
+- Uni Stuttgart: the chapter heads use KOMA-Script's `chapterprefix=true` instead of a redefined `\chapterlinesformat`, and the footer uses `\chaptermarkformat` and `\sectionmarkformat`. A shorter footer for a chapter is set with `\chapter[head=...]{...}`; `\setchapterfooter` and `\resetchapterfooter` are gone.
+
 ### Fixed
 
 - Table of contents, list of figures, and list of tables: the page number links to its entry, not only the title.
