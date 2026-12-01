@@ -17,7 +17,7 @@ We use dots as date separators, because it is supported in `package.json` (and d
 ### Fixed
 
 - Table of contents, list of figures, and list of tables: the page number links to its entry, not only the title.
-- `make split-sentences` (latexindent with `localSettings.yaml`): a sentence may begin with a command such as `\emph{`, `\texttt{`, or `\Cref{` or with inline math; a sentence ending inside a group (`\emph{... binding.}`) keeps its closing brace on the same line; and a line break is only put where there was a space, so that `.\footnote{`, `et~al.\ `, `}.};`, `\.Z`, and `{\color{red}\textbf{...}}` stay as they are. A full stop followed by a comment keeps the comment on its line (`% chktex 18`), and words ending in "al" ("formal.") end a sentence.
+- `make split-sentences` (latexindent with `localSettings.yaml`): a sentence may begin with a command such as `\emph{`, `\texttt{`, or `\Cref{` or with inline math; a sentence ending inside a group (`\emph{... binding.}`) keeps its closing brace on the same line; and a line break is only put where there was a space, so that `.\footnote{`, `et~al.\` with a control space, `}.};`, `\.Z`, and `{\color{red}\textbf{...}}` stay as they are. A full stop followed by a comment keeps the comment on its line (`% chktex 18`), and words ending in "al" ("formal.") end a sentence.
 
 ## [2026.11.20]
 
