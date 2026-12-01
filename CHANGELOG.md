@@ -10,6 +10,7 @@ We use dots as date separators, because it is supported in `package.json` (and d
 
 ### Changed
 
+- Templates: `check.yml` uses `awalsh128/cache-apt-pkgs-action` v2.0.0.
 - Uni Stuttgart: the chapter heads use KOMA-Script's `chapterprefix=true` instead of a redefined `\chapterlinesformat`, and the footer uses `\chaptermarkformat` and `\sectionmarkformat`. A shorter footer for a chapter is set with `\chapter[head=...]{...}`; `\setchapterfooter` and `\resetchapterfooter` are gone.
 
 ### Fixed
