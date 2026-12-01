@@ -52,12 +52,8 @@ jobs:
       - uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: aspell aspell-en<% if (githubpublish || (language == 'de')) { %> aspell-de<% } %>
-          version: 1.0
+          version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
           execute_install_scripts: true
-      - name: post-setup aspell
-        # refs https://github.com/awalsh128/cache-apt-pkgs-action/issues/157
-        run: |
-          sudo apt-get install -y aspell-en<% if (githubpublish || (language == 'de')) { %> aspell-de<% } %>
       - name: aspell
 <% if (githubpublish && (documentclass === "scientific-thesis")) { -%>
         # Needs more adaption for scientific thesis; therefore disabled
@@ -102,7 +98,7 @@ jobs:
         uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: poppler-utils
-          version: 1.1 # bumped after a cache saved during an apt mirror outage lacked pdftotext
+          version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
 <%# [impl->req~ligatures-copyable~1] -%>
       - name: Check that words with ligatures can be copied from the PDF
         # The example "Other features" typesets "workflow" and "dwarflike". A wrong font setup
@@ -123,7 +119,7 @@ jobs:
         uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: poppler-utils imagemagick
-          version: 1.1 # bumped after a cache saved during an apt mirror outage lacked the packages
+          version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
           execute_install_scripts: true # creates the "compare" alternative
 <%# [impl->req~pdf-diff-weekly~1] -%>
       - name: Compare with the published PDF
@@ -198,7 +194,7 @@ jobs:
         uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: poppler-utils imagemagick
-          version: 1.1 # bumped after a cache saved during an apt mirror outage lacked the packages
+          version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
           execute_install_scripts: true # creates the "convert" alternative
       - run: ./comparison/build.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -464,7 +460,7 @@ jobs:
       - uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: libyaml-tiny-perl libfile-homedir-perl
-          version: 1.0
+          version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
           execute_install_scripts: true
       - name: Install latexindent
         uses: zauguin/install-texlive@c9f3ea3d51b2e04d092c4f9d208a19542d5dabcf # v4.5.0
