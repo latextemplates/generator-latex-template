@@ -8,6 +8,8 @@ We use dots as date separators, because it is supported in `package.json` (and d
 
 ## [Unreleased]
 
+## [2026.12.3]
+
 ### Changed
 
 - The DANTE e.V. image is `2026-D`; the reitzig image for TeX Live 2026 is `2026.10`.
@@ -809,7 +811,8 @@ We use dots as date separators, because it is supported in `package.json` (and d
 
 First release of Markdown Architectural Decision Records.
 
-[Unreleased]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.20...main
+[Unreleased]: https://github.com/latextemplates/generator-latex-template/compare/2026.12.3...main
+[2026.12.3]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.20...2026.12.3
 [2026.11.20]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.12...2026.11.20
 [2026.11.12]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.9...2026.11.12
 [2026.11.9]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.4...2026.11.9
