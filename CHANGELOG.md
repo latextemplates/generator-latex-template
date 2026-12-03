@@ -8,6 +8,10 @@ We use dots as date separators, because it is supported in `package.json` (and d
 
 ## [Unreleased]
 
+### Changed
+
+- Templates: `check.yml` uses `zauguin/install-texlive` v4.5.1.
+
 ## [2026.12.3]
 
 ### Changed
