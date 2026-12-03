@@ -242,16 +242,16 @@ export default class extends Generator {
       2021: "2021-D",
       2023: "2023-A",
       2024: "2024-B",
-      2025: "2026-C",
-      2026: "2026-C",
+      2025: "2026-D",
+      2026: "2026-D",
     };
     this.props.danteImage =
       "danteev/texlive:" + (danteTags[this.props.texlive] ?? "edge");
 
     // The DANTE e.V. image also contains the linters (aspell with English and German
     // dictionaries, TeXtidote); CI and "make spellcheck" run them there.
-    // They do not depend on the TeX Live version, so the image is the first release containing aspell.
-    this.props.lintImage = "danteev/texlive:2026-C";
+    // They do not depend on the TeX Live version; the current tag avoids pulling a second DANTE image.
+    this.props.lintImage = "danteev/texlive:" + danteTags[2026];
     // Words of the template that aspell word lists cannot contain (see "make dictionaries")
     this.props.hyphenatedWords = [
       "markdown-latex-quickstart",

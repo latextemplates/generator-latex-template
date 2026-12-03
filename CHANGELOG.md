@@ -8,6 +8,21 @@ We use dots as date separators, because it is supported in `package.json` (and d
 
 ## [Unreleased]
 
+## [2026.12.3]
+
+### Changed
+
+- The DANTE e.V. image is `2026-D`; the reitzig image for TeX Live 2026 is `2026.10`.
+- Templates: `check.yml` uses `awalsh128/cache-apt-pkgs-action` v2.0.0 (except for ImageMagick, which fails to restore from a v2 cache); the extra `apt-get install` of the aspell dictionaries is no longer needed.
+- Uni Stuttgart: the chapter heads use KOMA-Script's `chapterprefix=true` instead of a redefined `\chapterlinesformat`, and the footer uses `\chaptermarkformat` and `\sectionmarkformat`. A shorter footer for a chapter is set with `\chapter[head=...]{...}`; `\setchapterfooter` and `\resetchapterfooter` are gone.
+
+### Fixed
+
+- Dependencies: `tar` 8 (via `overrides`) instead of 7.5.22, which yeoman-environment pulls in through `@npmcli/arborist`; it fixes 7 high-severity advisories on symlink handling during extraction.
+
+- Table of contents, list of figures, and list of tables: the page number links to its entry, not only the title.
+- `make split-sentences` (latexindent with `localSettings.yaml`): a sentence may begin with a command such as `\emph{`, `\texttt{`, or `\Cref{` or with inline math; a sentence ending inside a group (`\emph{... binding.}`) keeps its closing brace on the same line; and a line break is only put where there was a space, so that `.\footnote{`, `et~al.\` with a control space, `}.};`, `\.Z`, and `{\color{red}\textbf{...}}` stay as they are. A full stop followed by a comment keeps the comment on its line (`% chktex 18`), and words ending in "al" ("formal.") end a sentence.
+
 ## [2026.11.20]
 
 ### Added
@@ -798,7 +813,8 @@ We use dots as date separators, because it is supported in `package.json` (and d
 
 First release of Markdown Architectural Decision Records.
 
-[Unreleased]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.20...main
+[Unreleased]: https://github.com/latextemplates/generator-latex-template/compare/2026.12.3...main
+[2026.12.3]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.20...2026.12.3
 [2026.11.20]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.12...2026.11.20
 [2026.11.12]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.9...2026.11.12
 [2026.11.9]: https://github.com/latextemplates/generator-latex-template/compare/2026.11.4...2026.11.9
