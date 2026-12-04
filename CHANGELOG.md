@@ -17,7 +17,7 @@ We use dots as date separators, because it is supported in `package.json` (and d
 ### Changed
 
 - The DANTE e.V. image is `2026-D`; the reitzig image for TeX Live 2026 is `2026.10`.
-- Templates: `check.yml` uses `awalsh128/cache-apt-pkgs-action` v2.0.0 (except for ImageMagick, which fails to restore from a v2 cache); the extra `apt-get install` of the aspell dictionaries is no longer needed.
+- Templates: `check.yml` uses `awalsh128/cache-apt-pkgs-action` v2.0.3 for all apt packages, including ImageMagick (v2.0.2 fixed the restore of its maintainer scripts); the extra `apt-get install` of the aspell dictionaries is no longer needed.
 - Uni Stuttgart: the chapter heads use KOMA-Script's `chapterprefix=true` instead of a redefined `\chapterlinesformat`, and the footer uses `\chaptermarkformat` and `\sectionmarkformat`. A shorter footer for a chapter is set with `\chapter[head=...]{...}`; `\setchapterfooter` and `\resetchapterfooter` are gone.
 
 ### Fixed
