@@ -1,8 +1,9 @@
 name: Dependabot auto merge
 
+# pull_request (not pull_request_target): since 2026-12, pull_request_target runs of this workflow end in a
+# startup failure. For a Dependabot pull request, the permissions below grant the token write access.
 on:
-  pull_request_target:
-  workflow_dispatch:
+  pull_request:
 
 permissions:
   contents: write
@@ -11,7 +12,7 @@ permissions:
 jobs:
   dependabot:
     runs-on: ubuntu-latest
-    if: ${{ github.actor == 'dependabot[bot]' }}
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
       - name: Auto-merge for Dependabot PRs
         run: gh pr merge --auto --squash "$PR_URL"
