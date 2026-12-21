@@ -8,6 +8,11 @@ We use dots as date separators, because it is supported in `package.json` (and d
 
 ## [Unreleased]
 
+### Changed
+
+- Templates: `check.yml` uses `zauguin/install-texlive` v4.5.1 and `crate-ci/typos` v1.53.0.
+- Templates: `check.yml` uses `awalsh128/cache-apt-pkgs-action` v2.0.3 for ImageMagick, too; v2.0.2 fixed the restore of its maintainer scripts.
+
 ## [2026.12.3]
 
 ### Changed
