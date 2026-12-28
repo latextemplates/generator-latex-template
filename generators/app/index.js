@@ -131,6 +131,16 @@ export default class extends Generator {
 
     isPaperHandling(props);
 
+    // <main>-seminar.tex: the skeleton of a seminar paper, written for English papers.
+    // A published template has the files of both languages in one repository, so its
+    // shared files (README, check.yml) name the seminar file in the German run, too.
+    this.props.seminarFile = this.props.isPaper && this.props.language === "en";
+    this.props.seminar =
+      this.props.seminarFile ||
+      (this.props.isPaper && Boolean(this.props.githubpublish));
+    // true only while <main>-seminar.tex is rendered
+    this.props.seminarBody = false;
+
     if (!this.props.thesisvariant) {
       this.props.thesisvariant = "none";
     }
@@ -764,11 +774,41 @@ export default class extends Generator {
       );
     }
 
+    // Papers: a skeleton for a seminar paper (same preamble, own content with hints
+    // for students and an appendix on the use of AI tools). The published templates
+    // mainly serve researchers, so the main file stays as it is.
+    if (this.props.seminarFile) {
+      this.fs.copyTpl(
+        this.templatePath("main.en.tex"),
+        this.destinationPath(this.props.filenames.main + "-seminar.tex"),
+        {
+          ...this.props,
+          seminarBody: true,
+          howtotext: false,
+          examples: false,
+          useExampleEnvironment: false,
+          markdown: false,
+          bexample: "",
+          eexample: "",
+        },
+      );
+      this.fs.copy(
+        this.templatePath("seminar-paper-checklist.md"),
+        this.destinationPath("docs/seminar-paper-checklist.md"),
+      );
+    }
+
     // The big main's preamble is long, so its header tells readers in which
     // line the content starts. The line numbers are only known after
     // rendering, so the template carries placeholders that are filled here.
-    if (this.props.documentclass !== "mwe") {
-      const mainPath = this.destinationPath(this.props.filenames.main + ".tex");
+    const mainPaths = [this.props.filenames.main];
+    if (this.props.seminarFile) {
+      mainPaths.push(this.props.filenames.main + "-seminar");
+    }
+    for (const mainName of this.props.documentclass === "mwe"
+      ? []
+      : mainPaths) {
+      const mainPath = this.destinationPath(mainName + ".tex");
       const lines = this._splitChapters(this.fs.read(mainPath).split("\n"));
       const contentIndex = lines.indexOf("\\begin{document}");
       const headingIndex = lines.findIndex(
