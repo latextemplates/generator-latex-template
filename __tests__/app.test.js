@@ -254,3 +254,38 @@ describe("README hint on PlantUML and Mermaid", () => {
     );
   });
 });
+
+describe("seminar paper skeleton", () => {
+  for (const documentclass of ["ieee", "lncs", "acmart"]) {
+    it(`${documentclass}: English paper gets paper-seminar.tex`, async () => {
+      const runResult = await helpers.run(generatorPath).withAnswers({
+        documentclass,
+        lang: "en",
+        latexcompiler: "lualatex",
+        texlive: 2026,
+      });
+      runResult.assertFile([
+        "paper-seminar.tex",
+        "docs/seminar-paper-checklist.md",
+      ]);
+      runResult.assertFileContent("paper-seminar.tex", "Use of AI Tools");
+      runResult.assertFileContent(
+        "paper-seminar.tex",
+        "Double-check with the rules of your institution.",
+      );
+      runResult.assertNoFileContent("paper-seminar.tex", "@@CONTENTLINE@@");
+      runResult.assertNoFileContent("paper.tex", "Use of AI Tools");
+    });
+  }
+
+  it("a German paper gets no seminar skeleton", async () => {
+    const runResult = await helpers.run(generatorPath).withAnswers({
+      documentclass: "lncs",
+      lang: "de",
+      latexcompiler: "lualatex",
+      texlive: 2026,
+    });
+    runResult.assertNoFile("docs/seminar-paper-checklist.md");
+    runResult.assertNoFileContent("README.md", "-seminar.tex");
+  });
+});

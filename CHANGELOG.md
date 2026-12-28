@@ -8,6 +8,10 @@ We use dots as date separators, because it is supported in `package.json` (and d
 
 ## [Unreleased]
 
+### Added
+
+- Papers (English): `paper-seminar.tex`, the skeleton of a seminar paper with hints for students on the content of each section and the appendix "Use of AI Tools" after the references, and `docs/seminar-paper-checklist.md`.
+
 ### Changed
 
 - Templates: `check.yml` uses `zauguin/install-texlive` v4.5.1 and `crate-ci/typos` v1.53.0.

@@ -723,6 +723,15 @@ If your seminar at the Technische Hochschule Ulm (THU) requires the IEEE confere
 Everything else (A4 paper, numeric citations with `natbib` and `IEEEtranN-doi`, `\citet`, links without colored boxes) is already set up.
 
 <% } -%>
+<% if (seminar) { -%>
+## Seminar paper
+
+`<%= filenames.main %>-seminar.tex` is the skeleton of a seminar paper: the same preamble as `<%= filenames.main %>.tex`, but with hints for students on the content of each section instead of the LaTeX examples, and with the appendix "Use of AI Tools" after the references.
+Compile it with `latexmk <%= filenames.main %>-seminar`.
+Before handing in, work through [docs/seminar-paper-checklist.md](docs/seminar-paper-checklist.md).
+Double-check the rules of your institution, especially on the page limit and on the declaration of AI tools.
+
+<% } -%>
 <% if (isPaper) { -%>
 ## Anonymous submission (double-blind review)
 
